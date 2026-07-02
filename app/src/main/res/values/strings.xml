@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<string name="app_name">LibXposed 102 Demo Module</string>
+	<string name="module_description">A minimal LSPosed module built against libxposed API 102.</string>
+</resources>

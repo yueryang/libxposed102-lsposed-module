@@ -1,0 +1,11 @@
+.gradle/
+.idea/
+*.iml
+local.properties
+build/
+app/build/
+dist/
+captures/
+*.apk
+*.aab
+.DS_Store

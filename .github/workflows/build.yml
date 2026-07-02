@@ -1,0 +1,68 @@
+name: Build APKs
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build release APKs
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Set up Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Accept Android SDK licenses
+        run: yes | sdkmanager --licenses
+
+      - name: Install Android platform
+        run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
+
+      - name: Make Gradle executable
+        run: chmod +x ./gradlew
+
+      - name: Build release APKs
+        run: ./gradlew --no-daemon -Pandroid.aapt2FromMavenOverride="$ANDROID_HOME/build-tools/36.0.0/aapt2" clean :app:assembleRelease copyReleaseApks
+
+      - name: Upload arm64 APK
+        uses: actions/upload-artifact@v7
+        with:
+          path: dist/libxposed102-lsposed-module-arm64.apk
+          archive: false
+
+      - name: Upload arm32 APK
+        uses: actions/upload-artifact@v7
+        with:
+          path: dist/libxposed102-lsposed-module-arm32.apk
+          archive: false
+
+      - name: Upload amd64 APK
+        uses: actions/upload-artifact@v7
+        with:
+          path: dist/libxposed102-lsposed-module-amd64.apk
+          archive: false
+
+      - name: Upload armAll APK
+        uses: actions/upload-artifact@v7
+        with:
+          path: dist/libxposed102-lsposed-module-armAll.apk
+          archive: false
+
+      - name: Upload universal APK
+        uses: actions/upload-artifact@v7
+        with:
+          path: dist/libxposed102-lsposed-module-universal.apk
+          archive: false
