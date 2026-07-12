@@ -14,5 +14,5 @@ dependencyResolutionManagement {
 	}
 }
 
-rootProject.name = "LibXposed102LsposedModule"
+rootProject.name = "juniorMiddleFlashback"
 include(":app")

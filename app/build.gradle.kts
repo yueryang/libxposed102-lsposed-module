@@ -3,11 +3,11 @@ plugins {
 }
 
 android {
-	namespace = "com.example.libxposed102module"
+	namespace = "com.LRFP.juniorMiddleFlashback"
 	compileSdk = 36
 
 	defaultConfig {
-		applicationId = "com.example.libxposed102module"
+		applicationId = "com.LRFP.juniorMiddleFlashback"
 		minSdk = 29
 		targetSdk = 36
 		versionCode = 1

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-	<string name="app_name">LibXposed 102 Demo Module</string>
-	<string name="module_description">A minimal LSPosed module built against libxposed API 102.</string>
+	<string name="app_name">Junior Middle Flashback</string>
+	<string name="module_description">Reject incoming calls by briefly forwarding busy calls to a null number.</string>
 </resources>

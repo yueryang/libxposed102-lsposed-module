@@ -1,8 +1,8 @@
-# LibXposed102 LSPosed Module Implementation Plan
+# Junior Middle Flashback Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Build a GitHub-ready LSPosed module based on libxposed API 102 that produces five APK variants in CI.
+**Goal:** Build a GitHub-ready LSPosed module based on libxposed API 102 that hooks `com.android.phone` and produces five APK variants in CI.
 
 **Architecture:** Use a single Android application module with product flavors for the requested ABI labels. Package modern libxposed metadata as resources, keep the Java module entry small, and copy deterministic APK names to `dist/` for artifact upload.
 
@@ -35,13 +35,13 @@
 ### Task 3: LSPosed Module Metadata and Entry
 
 **Files:**
-- Create: `app/src/main/java/com/example/libxposed102module/SettingsScopeModule.java`
+- Create: `app/src/main/java/com/LRFP/juniorMiddleFlashback/MainHook.java`
 - Create: `app/src/main/resources/META-INF/xposed/java_init.list`
 - Create: `app/src/main/resources/META-INF/xposed/scope.list`
 - Create: `app/src/main/resources/META-INF/xposed/module.prop`
 
 - [x] Implement a direct `XposedModule` subclass.
-- [x] Declare `com.android.settings` scope.
+- [x] Declare `com.android.phone` scope.
 - [x] Avoid reflection, dynamic loading, and legacy Xposed APIs.
 
 ### Task 4: CI and Verification

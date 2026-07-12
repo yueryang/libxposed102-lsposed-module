@@ -1,13 +1,13 @@
-# LibXposed 102 LSPosed Module
+# Junior Middle Flashback
 
-Minimal GitHub-ready LSPosed module built against `io.github.libxposed:api:102.0.0`.
+GitHub-ready LSPosed module built against `io.github.libxposed:api:102.0.0`.
 
 ## Features
 
 - Uses the modern libxposed Java entry at `META-INF/xposed/java_init.list`.
 - Declares module scope in `META-INF/xposed/scope.list`.
-- Targets `com.android.settings`.
-- Calls libxposed APIs directly through compile-time types only.
+- Targets `com.android.phone`.
+- Hooks the phone process and briefly enables busy call forwarding to `0000000000` when a ringing call is rejected, then disables it after the call state returns to idle.
 - Provides five release APK flavors: `arm64`, `arm32`, `amd64`, `armAll`, and `universal`.
 - Includes a GitHub Actions workflow for `push`, `pull_request`, and `workflow_dispatch`.
 
