@@ -1,5 +1,9 @@
 # Junior Middle Flashback
 
+> **Disclaimer:** This repository is fully vibe-coding — the code in this repo is
+> entirely generated and repaired by AI agents, with no hand-written lines.
+> Review the code and test on a real device before relying on it.
+
 GitHub-ready LSPosed module built against `io.github.libxposed:api:102.0.0`.
 
 ## Features
