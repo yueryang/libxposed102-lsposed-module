@@ -39,34 +39,34 @@ jobs:
         run: chmod +x ./gradlew
       
       - name: Build release APKs
-        run: ./gradlew --no-daemon -Pandroid.aapt2FromMavenOverride="$ANDROID_HOME/build-tools/36.0.0/aapt2" clean :app:assembleRelease copyReleaseApks
+        run: ./gradlew --no-daemon -Pandroid.aapt2FromMavenOverride="$ANDROID_HOME/build-tools/36.0.0/aapt2" clean :app:assembleRelease
       
       - name: Upload arm64 APK
         uses: actions/upload-artifact@v7
         with:
-          path: dist/juniorMiddleFlashback-arm64.apk
+          path: app/build/outputs/apk/arm64/release/juniorMiddleFlashback-arm64.apk
           archive: false
       
       - name: Upload arm32 APK
         uses: actions/upload-artifact@v7
         with:
-          path: dist/juniorMiddleFlashback-arm32.apk
+          path: app/build/outputs/apk/arm32/release/juniorMiddleFlashback-arm32.apk
           archive: false
       
       - name: Upload amd64 APK
         uses: actions/upload-artifact@v7
         with:
-          path: dist/juniorMiddleFlashback-amd64.apk
+          path: app/build/outputs/apk/amd64/release/juniorMiddleFlashback-amd64.apk
           archive: false
       
       - name: Upload armAll APK
         uses: actions/upload-artifact@v7
         with:
-          path: dist/juniorMiddleFlashback-armAll.apk
+          path: app/build/outputs/apk/armAll/release/juniorMiddleFlashback-armAll.apk
           archive: false
       
       - name: Upload universal APK
         uses: actions/upload-artifact@v7
         with:
-          path: dist/juniorMiddleFlashback-universal.apk
+          path: app/build/outputs/apk/universal/release/juniorMiddleFlashback-universal.apk
           archive: false

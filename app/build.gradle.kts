@@ -62,6 +62,14 @@ android {
 	}
 }
 
+androidComponents {
+	onVariants(selector().withBuildType("release")) { variant ->
+		variant.outputs.forEach { output ->
+			output.outputFileName.set("juniorMiddleFlashback-${variant.flavorName}.apk")
+		}
+	}
+}
+
 dependencies {
 	compileOnly("io.github.libxposed:api:102.0.0")
 }

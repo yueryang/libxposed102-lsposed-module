@@ -18,15 +18,15 @@ GitHub-ready LSPosed module built against `io.github.libxposed:api:102.0.0`.
 ## Build
 
 ```bash
-./gradlew clean :app:assembleRelease copyReleaseApks
+./gradlew clean :app:assembleRelease
 ```
 
-The APKs are copied to `dist/`.
+Each release APK is written to `app/build/outputs/apk/<flavor>/release/juniorMiddleFlashback-<flavor>.apk`.
 
 If your local Java runtime cannot fetch `aapt2` from Google Maven, install Android Build Tools 36.0.0 and run:
 
 ```bash
-./gradlew -Pandroid.aapt2FromMavenOverride="$ANDROID_HOME/build-tools/36.0.0/aapt2" clean :app:assembleRelease copyReleaseApks
+./gradlew -Pandroid.aapt2FromMavenOverride="$ANDROID_HOME/build-tools/36.0.0/aapt2" clean :app:assembleRelease
 ```
 
 ## Notes
